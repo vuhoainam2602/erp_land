@@ -13,7 +13,7 @@ function App() {
 		setGreetMsg(await invoke('greet', { name }));
 	}
 	return (
-		<main className="container">
+		<main className="app-container">
 			<h1>Welcome to Tauri + React</h1>
 			<div className="row">
 				<a href="https://vite.dev" target="_blank">

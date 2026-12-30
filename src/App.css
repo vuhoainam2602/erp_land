@@ -58,7 +58,7 @@ button:disabled {
 	-webkit-text-size-adjust: 100%;
 }
 
-.container {
+.app-container {
 	margin: 0;
 	padding-top: 10vh;
 	display: flex;
