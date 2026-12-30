@@ -95,7 +95,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          pattern: '*'
+          pattern: "*"
           path: downloaded-artifacts
 
       - name: Prepare release assets and update manifest
