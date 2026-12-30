@@ -9,7 +9,13 @@ Workflow `.github/workflows/build-desktop.yml` chạy hai job: macOS Universal (
 3. Vào **Actions → Build desktop → Run workflow**.
 4. Khi hai job thành công, tải artifacts `macos-universal` và `windows-x64` ở cuối trang lần chạy. Giải nén để lấy `.dmg`, `.exe`, `.msi`, gói updater và `.sig`.
 
-Workflow chỉ tạo và lưu bộ cài trong Actions; chưa xuất bản GitHub Release hoặc `latest.json`. Ký updater được cấu hình qua secrets; Apple code signing/notarization và Windows code signing cần thiết lập riêng trước khi phân phối chính thức. Cấu hình endpoint updater thật trước khi build bản gửi người dùng.
+Mặc định workflow chỉ lưu bộ cài trong Actions. Khi bật **Create a draft GitHub Release with installers and latest.json**, workflow đợi cả hai job build thành công, gộp các bộ cài, tạo `latest.json` có cả Mac Apple Silicon, Mac Intel và Windows x64, rồi tạo draft release `v<version>` để kiểm tra trước khi xuất bản. Nếu release/tag đã tồn tại, hãy tăng phiên bản trước lần phát hành mới; không ghi đè gói đã phân phối.
+
+Endpoint đã cấu hình: `https://github.com/vuhoainam2602/erp_land/releases/latest/download/latest.json`.
+
+Vào **Releases**, kiểm tra draft, tải thử bộ cài rồi bấm **Publish release**. Draft chưa phục vụ auto-update qua endpoint `latest`. Repository/release phải tải được từ máy người dùng; repository private không tự hoạt động với cấu hình tải công khai này.
+
+Ký updater được cấu hình qua secrets; Apple code signing/notarization và Windows code signing cần thiết lập riêng trước khi phân phối chính thức.
 
 ## Trạng thái
 

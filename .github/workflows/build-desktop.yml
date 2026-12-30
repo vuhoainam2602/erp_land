@@ -2,6 +2,11 @@ name: Build desktop
 
 on:
   workflow_dispatch:
+    inputs:
+      create_release:
+        description: Create a draft GitHub Release with installers and latest.json
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -73,3 +78,35 @@ jobs:
             src-tauri/target/${{ matrix.target }}/release/bundle/**/*.sig
             src-tauri/target/${{ matrix.target }}/release/bundle/**/*.exe
             src-tauri/target/${{ matrix.target }}/release/bundle/**/*.msi
+
+  release:
+    name: Prepare draft release
+    needs: build
+    if: ${{ inputs.create_release }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*'
+          path: downloaded-artifacts
+
+      - name: Prepare release assets and update manifest
+        run: node scripts/prepare-github-release.mjs downloaded-artifacts release-assets
+
+      - name: Create draft release for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          VERSION=$(node -p "JSON.parse(require('fs').readFileSync('src-tauri/tauri.conf.json', 'utf8')).version")
+          TAG="v$VERSION"
+          gh release create "$TAG" release-assets/* --draft --title "$TAG" --generate-notes --target "$GITHUB_SHA"

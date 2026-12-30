@@ -36,7 +36,10 @@
   "plugins": {
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDVFOThFQ0Q5RDk2REZDQTIKUldTaS9HM1oyZXlZWHN1bWgrcXBoWkdnY0ZGYnN1cTNvMGV6UUtQVVZDN2FtTjNXSi8zNFNhdnoK",
-      "requireSignedVersion": true
+      "requireSignedVersion": true,
+      "endpoints": [
+        "https://github.com/vuhoainam2602/erp_land/releases/latest/download/latest.json"
+      ]
     }
   }
 }
