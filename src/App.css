@@ -2,6 +2,26 @@
   filter: drop-shadow(0 0 2em #747bff);
 }
 
+.updates {
+  margin: 2rem auto;
+  padding: 1rem;
+  max-width: 36rem;
+  border-top: 1px solid #8886;
+}
+
+.updates .row {
+  gap: 0.75rem;
+}
+
+.release-notes {
+  white-space: pre-wrap;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .logo.react:hover {
   filter: drop-shadow(0 0 2em #61dafb);
 }
