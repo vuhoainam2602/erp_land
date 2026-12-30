@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { getVersion } from '@tauri-apps/api/app';
 import { isTauri } from '@tauri-apps/api/core';
 import { check, type Update } from '@tauri-apps/plugin-updater';
@@ -11,38 +11,75 @@ export default function UpdatePanel() {
 	const [installed, setInstalled] = useState(false);
 	const pending = useRef<Update | null>(null);
 	const working = useRef(false);
+	const mounted = useRef(false);
+	const installationComplete = useRef(false);
+	const lastCheck = useRef(0);
+	const nextReminder = useRef(0);
+	const panel = useRef<HTMLElement>(null);
+	const intervalMs = 4 * 60 * 60 * 1000;
 
-	useEffect(() => {
-		if (isTauri()) {
-			void getVersion().then(setVersion).catch(console.error);
-		}
-		return () => {
-			void pending.current?.close().catch(console.error);
-		};
-	}, []);
-
-	async function checkForUpdates() {
-		if (working.current) return;
+	const checkForUpdates = useCallback(async (background = false) => {
+		if (working.current || pending.current || installationComplete.current) return;
+		if (background && (Date.now() < nextReminder.current || document.visibilityState === 'hidden')) return;
 		if (!isTauri()) {
-			setMessage('Hãy mở ứng dụng desktop để kiểm tra cập nhật.');
+			if (!background) setMessage('Hãy mở ứng dụng desktop để kiểm tra cập nhật.');
 			return;
 		}
 		working.current = true;
+		lastCheck.current = Date.now();
 		setBusy(true);
-		setMessage('Đang kiểm tra cập nhật…');
+		if (!background) setMessage('Đang kiểm tra cập nhật…');
 		try {
 			const update = await check({ timeout: 30000 });
+			if (!mounted.current) {
+				await update?.close().catch(console.error);
+				return;
+			}
 			pending.current = update;
 			setAvailable(update);
-			setMessage(update ? `Có phiên bản ${update.version}. Hãy lưu công việc trước khi cập nhật.` : 'Bạn đang dùng phiên bản mới nhất.');
+			if (update || !background) {
+				setMessage(update ? `Có phiên bản ${update.version}. Hãy lưu công việc trước khi cập nhật.` : 'Bạn đang dùng phiên bản mới nhất.');
+			}
 		} catch (error) {
 			console.error('Update check failed:', error);
-			setMessage('Không thể kiểm tra cập nhật. Hãy kiểm tra kết nối hoặc liên hệ quản trị viên.');
+			if (mounted.current && !background) setMessage('Không thể kiểm tra cập nhật. Hãy kiểm tra kết nối hoặc liên hệ quản trị viên.');
 		} finally {
 			working.current = false;
-			setBusy(false);
+			if (mounted.current) setBusy(false);
 		}
-	}
+	}, []);
+
+	useEffect(() => {
+		mounted.current = true;
+		if (!isTauri())
+			return () => {
+				mounted.current = false;
+			};
+		void getVersion()
+			.then(value => {
+				if (mounted.current) setVersion(value);
+			})
+			.catch(console.error);
+		const onFocus = () => {
+			if (Date.now() - lastCheck.current >= 15 * 60 * 1000) void checkForUpdates(true);
+		};
+		const startup = window.setTimeout(() => {
+			void checkForUpdates(true);
+		}, 1500);
+		const interval = window.setInterval(() => {
+			void checkForUpdates(true);
+		}, intervalMs);
+		window.addEventListener('focus', onFocus);
+		document.addEventListener('visibilitychange', onFocus);
+		return () => {
+			mounted.current = false;
+			window.clearTimeout(startup);
+			window.clearInterval(interval);
+			window.removeEventListener('focus', onFocus);
+			document.removeEventListener('visibilitychange', onFocus);
+			void pending.current?.close().catch(console.error);
+		};
+	}, [checkForUpdates]);
 
 	async function installUpdate() {
 		if (!available || working.current) return;
@@ -67,6 +104,7 @@ export default function UpdatePanel() {
 				},
 				{ timeout: 120000 },
 			);
+			installationComplete.current = true;
 			setInstalled(true);
 			setAvailable(null);
 			setMessage('Đã cập nhật. Hãy đóng và mở lại ứng dụng để dùng phiên bản mới.');
@@ -85,16 +123,27 @@ export default function UpdatePanel() {
 		if (working.current) return;
 		const update = pending.current;
 		pending.current = null;
+		nextReminder.current = Date.now() + intervalMs;
 		setAvailable(null);
 		setMessage('Bạn có thể kiểm tra và cập nhật sau.');
 		await update?.close().catch(console.error);
 	}
 
 	return (
-		<section aria-labelledby="updates-title" className="updates">
+		<section ref={panel} aria-labelledby="updates-title" className="updates">
+			{available && !busy && (
+				<aside className="update-notice" role="status">
+					<span>Đã có ERP Land {available.version}</span>
+					<button onClick={() => panel.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>Xem cập nhật</button>
+				</aside>
+			)}
 			<h2 id="updates-title">Cập nhật ứng dụng {version && ` · ${version}`}</h2>
 			{!available && !installed && (
-				<button disabled={busy} onClick={checkForUpdates}>
+				<button
+					disabled={busy}
+					onClick={() => {
+						void checkForUpdates();
+					}}>
 					Kiểm tra cập nhật
 				</button>
 			)}
