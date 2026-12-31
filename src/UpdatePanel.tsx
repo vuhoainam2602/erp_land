@@ -1,3 +1,5 @@
+import Button from "./components/common/Button";
+import { XStack } from "tamagui";
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getVersion } from '@tauri-apps/api/app';
 import { isTauri } from '@tauri-apps/api/core';
@@ -134,30 +136,30 @@ export default function UpdatePanel() {
 			{available && !busy && (
 				<aside className="update-notice" role="status">
 					<span>Đã có ERP Land {available.version}</span>
-					<button onClick={() => panel.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>Xem cập nhật</button>
+					<Button onClick={() => panel.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>Xem cập nhật</Button>
 				</aside>
 			)}
 			<h2 id="updates-title">Cập nhật ứng dụng {version && ` · ${version}`}</h2>
 			{!available && !installed && (
-				<button
+				<Button
 					disabled={busy}
 					onClick={() => {
 						void checkForUpdates();
 					}}>
 					Kiểm tra cập nhật
-				</button>
+				</Button>
 			)}
 			{available && (
 				<>
 					{available.body && <p className="release-notes">{available.body}</p>}
-					<div className="row">
-						<button disabled={busy} onClick={installUpdate}>
+					<XStack gap="var(--gap-medium)" flexWrap="wrap">
+						<Button disabled={busy} onClick={installUpdate}>
 							Cập nhật ngay
-						</button>
-						<button disabled={busy} onClick={dismissUpdate}>
+						</Button>
+						<Button variant="secondary" disabled={busy} onClick={dismissUpdate}>
 							Để sau
-						</button>
-					</div>
+						</Button>
+					</XStack>
 				</>
 			)}
 			<p role="status" aria-live="polite">

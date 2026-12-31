@@ -1,0 +1,62 @@
+.titlebar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-large);
+  height: var(--titlebar-height);
+  flex: none;
+  padding: 0 var(--space-medium);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  user-select: none;
+}
+.nativeMac {
+  padding-left: 104px;
+}
+button.toggle.toggle {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  flex: none;
+}
+button.toggle.toggle:hover {
+  background: #172b260d;
+  text-decoration: none;
+}
+.title {
+  color: var(--muted);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.tooltip.tooltip {
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: #1c2021;
+  box-shadow: 0 4px 16px #0002;
+  z-index: 100;
+}
+.tooltipRow.tooltipRow {
+  align-items: center;
+  gap: var(--gap-medium);
+}
+.tooltipText.tooltipText {
+  color: white;
+  font-size: var(--font-size-medium);
+}
+.shortcut {
+  padding: 1px 7px;
+  border-radius: 12px;
+  background: #ffffff30;
+  color: white;
+  font-family: inherit;
+  font-size: var(--font-size-medium);
+  white-space: nowrap;
+}

@@ -1,0 +1,20 @@
+.panel.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.panel.small {
+  padding: var(--panel-padding-small);
+}
+.panel.medium {
+  padding: var(--panel-padding-medium);
+}
+.panel.large {
+  padding: var(--panel-padding-large);
+}
+@media (max-width: 560px) {
+  .panel.medium {
+    padding: var(--panel-padding-small);
+  }
+}

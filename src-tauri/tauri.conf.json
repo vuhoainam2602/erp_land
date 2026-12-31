@@ -1,45 +1,37 @@
 {
-  "$schema": "https://schema.tauri.app/config/2",
-  "productName": "erp_land",
-  "version": "0.1.1",
-  "identifier": "com.p",
-  "build": {
-    "beforeDevCommand": "pnpm dev",
-    "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "pnpm build",
-    "frontendDist": "../dist"
-  },
-  "app": {
-    "windows": [
-      {
-        "title": "erp_land",
-        "width": 800,
-        "height": 600
-      }
-    ],
-    "security": {
-      "csp": null
-    }
-  },
-  "bundle": {
-    "active": true,
-    "targets": "all",
-    "icon": [
-      "icons/32x32.png",
-      "icons/128x128.png",
-      "icons/128x128@2x.png",
-      "icons/icon.icns",
-      "icons/icon.ico"
-    ],
-    "createUpdaterArtifacts": true
-  },
-  "plugins": {
-    "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDVFOThFQ0Q5RDk2REZDQTIKUldTaS9HM1oyZXlZWHN1bWgrcXBoWkdnY0ZGYnN1cTNvMGV6UUtQVVZDN2FtTjNXSi8zNFNhdnoK",
-      "requireSignedVersion": true,
-      "endpoints": [
-        "https://github.com/vuhoainam2602/erp_land/releases/latest/download/latest.json"
-      ]
-    }
-  }
+	"$schema": "https://schema.tauri.app/config/2",
+	"productName": "ERP_LAND",
+	"version": "0.1.1",
+	"identifier": "com.p",
+	"build": {
+		"beforeDevCommand": "pnpm dev",
+		"devUrl": "http://localhost:1420",
+		"beforeBuildCommand": "pnpm build",
+		"frontendDist": "../dist"
+	},
+	"app": {
+		"windows": [
+			{
+				"title": "erp_land",
+				"width": 800,
+				"height": 600
+			}
+		],
+		"security": {
+			"csp": null
+		}
+	},
+	"bundle": {
+		"active": true,
+		"targets": "all",
+		"icon": ["icons/32x32.png", "icons/128x128.png", "icons/256x256.png"],
+		"createUpdaterArtifacts": true
+	},
+	"plugins": {
+		"updater": {
+			"pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDVFOThFQ0Q5RDk2REZDQTIKUldTaS9HM1oyZXlZWHN1bWgrcXBoWkdnY0ZGYnN1cTNvMGV6UUtQVVZDN2FtTjNXSi8zNFNhdnoK",
+			"requireSignedVersion": true,
+			"endpoints": ["https://github.com/vuhoainam2602/erp_land/releases/latest/download/latest.json"]
+		}
+	}
 }

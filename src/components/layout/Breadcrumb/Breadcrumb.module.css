@@ -1,0 +1,17 @@
+.breadcrumb.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: var(--font-size-medium);
+}
+.breadcrumb.breadcrumb strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+@media (max-width: 560px) {
+  .workspace,
+  .separator {
+    display: none;
+  }
+}

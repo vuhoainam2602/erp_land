@@ -1,0 +1,14 @@
+.brand.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  display: block;
+  width: 70%;
+  max-width: 220px;
+  height: auto;
+  object-fit: contain;
+}

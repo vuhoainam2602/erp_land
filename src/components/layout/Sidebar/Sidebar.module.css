@@ -1,0 +1,113 @@
+.sidebar {
+  background: white;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: var(--titlebar-height);
+  height: calc(100dvh - var(--titlebar-height));
+  z-index: 20;
+}
+.navigation {
+  padding: 20px 12px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+.group.group + .group.group {
+  margin-top: 20px;
+}
+.caption {
+  padding: 0 12px 8px;
+  color: #7b8e87;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.item.item.item,
+.child.child.child {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #4a5c56;
+  text-align: left;
+  text-decoration: none;
+  justify-content: flex-start;
+  border-radius: 8px;
+  min-height: var(--control-size-medium);
+  padding: 9px 11px;
+  gap: var(--gap-large);
+  font-size: var(--font-size-large);
+  font-weight: 600;
+}
+.item.item.item:hover,
+.child.child.child:hover {
+  background: #f1f7f4;
+  color: var(--green-dark);
+}
+.active.active.active {
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-weight: 750;
+}
+.label {
+  flex: 1;
+  min-width: 0;
+}
+.chevron {
+  transition: transform 0.2s;
+}
+.item.item.item[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+.children {
+  border-left: 1px solid #d9e6df;
+  margin: 2px 0 7px 20px;
+  padding-left: 8px;
+}
+.child.child.child {
+  min-height: var(--control-size-small);
+  font-size: var(--font-size-medium);
+  font-weight: 500;
+  padding-left: 12px;
+}
+.footer.footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.profileName {
+  font-weight: 700;
+  font-size: var(--font-size-medium);
+}
+.profileRole {
+  font-size: var(--font-size-small);
+  color: var(--muted);
+}
+@media (max-width: 780px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: var(--titlebar-height);
+    bottom: 0;
+    width: min(280px, 85vw);
+    transform: translateX(-100%);
+    transition: transform 0.25s;
+    visibility: hidden;
+  }
+  .open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+}
+
+@media (min-width: 781px) {
+  .sidebar:not(.open) {
+    display: none;
+  }
+}

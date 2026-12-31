@@ -1,0 +1,43 @@
+.avatar.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--avatar-background);
+  color: var(--green-dark);
+  font-weight: 800;
+}
+.avatar.small {
+  width: var(--avatar-size-small);
+  height: var(--avatar-size-small);
+  font-size: var(--font-size-small);
+}
+.avatar.medium {
+  width: var(--avatar-size-medium);
+  height: var(--avatar-size-medium);
+  font-size: var(--font-size-small);
+}
+.avatar.large {
+  width: var(--avatar-size-large);
+  height: var(--avatar-size-large);
+  font-size: var(--font-size-large);
+}
+.image.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fallback.fallback {
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  background: var(--avatar-background);
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.initials.initials { color: inherit; font-size: inherit; font-weight: inherit; line-height: inherit; }
