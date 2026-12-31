@@ -85,7 +85,7 @@ export default function AppLayout() {
     }, [location.key, currentPage]);
     return (
         <div ref={layout} className={styles.shell}>
-            <Titlebar sidebarOpen={menuOpen} onToggleSidebar={toggleMenu} />
+            <Titlebar sidebarOpen={menuOpen} onToggleSidebar={toggleMenu} userMenuDisabled={mobileOverlayOpen} />
             <div className={`${styles.app} ${!menuOpen ? styles.collapsed : ""}`}>
                 <Link
                     to={{ pathname: location.pathname, search: location.search, hash: "#main-content" }}

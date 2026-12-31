@@ -4,10 +4,11 @@ import Button from '../../common/Button';
 import Icon from '../../common/Icon';
 import styles from './Titlebar.module.css';
 import Brand from '../Brand';
+import UserMenu from '../UserMenu';
 
-type TitlebarProps = { sidebarOpen: boolean; onToggleSidebar: () => void };
+type TitlebarProps = { sidebarOpen: boolean; onToggleSidebar: () => void; userMenuDisabled?: boolean };
 
-export default function Titlebar({ sidebarOpen, onToggleSidebar }: TitlebarProps) {
+export default function Titlebar({ sidebarOpen, onToggleSidebar, userMenuDisabled = false }: TitlebarProps) {
 	const isMac = typeof navigator !== 'undefined' && /Macintosh|Mac OS X/.test(navigator.userAgent);
 	const nativeMac = isMac && isTauri();
 	const label = sidebarOpen ? 'Ẩn sidebar' : 'Hiện sidebar';
@@ -32,6 +33,7 @@ export default function Titlebar({ sidebarOpen, onToggleSidebar }: TitlebarProps
 				</Tooltip.Content>
 			</Tooltip>
 			<Brand />
+			<div className={styles.userArea}><UserMenu disabled={userMenuDisabled} /></div>
 		</header>
 	);
 }

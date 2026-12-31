@@ -60,3 +60,10 @@ button.toggle.toggle:hover {
   font-size: var(--font-size-medium);
   white-space: nowrap;
 }
+
+.userArea {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  flex: none;
+}

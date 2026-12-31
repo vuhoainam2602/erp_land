@@ -2,6 +2,24 @@ import type { SVGProps } from "react";
 import type { ComponentSize } from "../../../types/ui.types";
 
 const paths = {
+    user: (
+        <>
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+        </>
+    ),
+    edit: (
+        <>
+            <path d="m16 3 5 5-12 12-6 1 1-6L16 3Zm-3 3 5 5" />
+        </>
+    ),
+    lock: (
+        <>
+            <rect x="5" y="10" width="14" height="11" rx="2" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+        </>
+    ),
+
     grid: (
         <>
             <rect x="3" y="3" width="7" height="7" rx="1" />

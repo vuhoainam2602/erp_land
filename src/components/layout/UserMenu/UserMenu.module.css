@@ -1,0 +1,71 @@
+button.avatarButton.avatarButton {
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  flex: none;
+}
+button.avatarButton.avatarButton:hover {
+  background: var(--green-soft);
+}
+.content.content {
+  width: 288px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - var(--titlebar-height) - 24px);
+  overflow-y: auto;
+  padding: 0;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 12px 36px #172b2626;
+}
+.profile.profile {
+  gap: 3px;
+  padding: var(--space-medium);
+  border-bottom: 1px solid var(--line);
+}
+.name.name {
+  color: var(--ink);
+  font-size: var(--font-size-large);
+  font-weight: 700;
+}
+.role.role {
+  color: var(--muted);
+  font-size: var(--font-size-small);
+}
+.actions.actions {
+  padding: var(--gap-medium);
+  gap: 2px;
+}
+button.menuItem.menuItem {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 500;
+  text-align: left;
+}
+button.menuItem.menuItem:hover {
+  background: var(--green-soft);
+  color: var(--green-dark);
+  text-decoration: none;
+}
+.itemContent.itemContent {
+  align-items: center;
+  gap: var(--gap-large);
+  color: inherit;
+}
+.itemLabel.itemLabel {
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--font-size-medium);
+  font-weight: inherit;
+}

@@ -1,8 +1,7 @@
-import { XStack, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
 import Button from '../../common/Button';
 import { NavLink } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import Avatar from '../../common/Avatar';
 import Icon from '../../common/Icon';
 import { navigationGroups, pagePaths, type PageId } from '../../../config/navigation';
 import styles from './Sidebar.module.css';
@@ -73,13 +72,6 @@ export default function Sidebar({ activePage, onNavigate, open = false }: Sideba
 					</YStack>
 				))}
 			</nav>
-			<XStack className={styles.footer}>
-				<Avatar name="Quản trị viên" initials="AD" />
-				<div>
-					<div className={styles.profileName}>Quản trị viên</div>
-					<div className={styles.profileRole}>Không gian minh họa</div>
-				</div>
-			</XStack>
 		</aside>
 	);
 }
