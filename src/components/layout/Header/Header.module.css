@@ -31,7 +31,7 @@
 }
 @media (max-width: 780px) {
   .header {
-    height: 64px;
+    height: 48px;
   }
   .caption {
     display: none;
