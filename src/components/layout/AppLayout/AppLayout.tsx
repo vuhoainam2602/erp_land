@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, matchPath, Outlet, useLocation } from "react-router-dom";
 import Sidebar from "../Sidebar";
 import Header from "../Header";
+import Footer from "../Footer";
 import Titlebar from "../Titlebar";
 import { pageLabels, pagePaths, type PageId } from "../../../config/navigation";
 import styles from "./AppLayout.module.css";
@@ -105,6 +106,7 @@ export default function AppLayout() {
                     <main id="main-content" ref={content} tabIndex={-1} className={styles.content}>
                         <Outlet />
                     </main>
+                    <Footer />
                 </div>
             </div>
         </div>

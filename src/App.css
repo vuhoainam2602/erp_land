@@ -20,22 +20,15 @@
 .release-notes {
   white-space: pre-wrap;
 }
-.update-notice {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  max-width: calc(100vw - 32px);
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: white;
-  color: var(--ink);
-  box-shadow: var(--shadow);
+
+.not-found-link {
+  display: inline-block;
+  margin-top: var(--space-medium);
+  color: var(--green-dark);
+  font-size: var(--font-size-large);
+  font-weight: 700;
 }
 
-.not-found-link { display: inline-block; margin-top: var(--space-medium); color: var(--green-dark); font-size: var(--font-size-large); font-weight: 700; }
+.updates .update-version {
+  margin: 0 0 var(--space-medium);
+}
