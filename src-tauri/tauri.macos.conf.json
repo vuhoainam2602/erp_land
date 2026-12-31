@@ -3,7 +3,7 @@
   "app": {
     "windows": [
       {
-        "title": "erp_land",
+        "title": "ERP_LAND",
         "width": 800,
         "height": 600,
         "label": "main",

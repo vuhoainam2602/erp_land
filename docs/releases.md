@@ -33,7 +33,7 @@ export TAURI_SIGNING_PRIVATE_KEY="$HOME/.tauri/myapp.key"
 pnpm tauri build
 ```
 
-Gói updater nằm trong `src-tauri/target/release/bundle/macos/`: `erp_land.app.tar.gz` và `erp_land.app.tar.gz.sig`. File `.dmg` dùng để cài lần đầu, không dùng làm URL gói updater.
+Gói updater nằm trong `src-tauri/target/release/bundle/macos/`: `ERP_LAND.app.tar.gz` và `ERP_LAND.app.tar.gz.sig`. File `.dmg` dùng để cài lần đầu, không dùng làm URL gói updater.
 
 Trên Windows, cài toolchain Tauri rồi chạy trong PowerShell:
 
@@ -54,7 +54,7 @@ Ví dụ dưới đây dùng URL minh họa; thay bằng nơi phát hành thật
 pnpm release:manifest \
   --base-url https://downloads.example.com/updates/0.1.0/ \
   --platform darwin-aarch64 \
-  --artifact src-tauri/target/release/bundle/macos/erp_land.app.tar.gz \
+  --artifact src-tauri/target/release/bundle/macos/ERP_LAND.app.tar.gz \
   --notes "Bản đầu có chức năng cập nhật"
 ```
 
