@@ -1,6 +1,6 @@
 import { XStack } from "tamagui";
 import type { ReactNode } from "react";
-import styles from "./PageHeader.module.css";
+import styles from "./index.module.css";
 
 type PageHeaderProps = { title: string; description?: string; eyebrow?: string; actions?: ReactNode };
 

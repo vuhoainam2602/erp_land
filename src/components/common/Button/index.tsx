@@ -1,6 +1,6 @@
 import { Button as TamaguiButton, type ButtonProps as TamaguiButtonProps } from "tamagui";
 import type { ComponentSize } from "../../../types/ui.types";
-import styles from "./Button.module.css";
+import styles from "./index.module.css";
 
 export type ButtonProps = Omit<TamaguiButtonProps, "size" | "variant"> & {
     variant?: "primary" | "secondary" | "icon" | "text";

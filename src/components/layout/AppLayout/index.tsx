@@ -5,7 +5,7 @@ import Header from "../Header";
 import Footer from "../Footer";
 import Titlebar from "../Titlebar";
 import { pageLabels, pagePaths, type PageId } from "../../../config/navigation";
-import styles from "./AppLayout.module.css";
+import styles from "./index.module.css";
 
 export default function AppLayout() {
     const location = useLocation();

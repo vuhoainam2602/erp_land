@@ -3,7 +3,7 @@ import { Dialog, XStack, YStack } from "tamagui";
 import type { ComponentSize } from "../../../types/ui.types";
 import Button from "../Button";
 import Icon from "../Icon";
-import styles from "./Modal.module.css";
+import styles from "./index.module.css";
 
 export type ModalProps = {
     open: boolean;

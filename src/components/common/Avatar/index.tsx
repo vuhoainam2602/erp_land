@@ -1,6 +1,6 @@
 import { Avatar as TamaguiAvatar, Text } from "tamagui";
 import type { ComponentSize } from "../../../types/ui.types";
-import styles from "./Avatar.module.css";
+import styles from "./index.module.css";
 
 export type AvatarProps = { name: string; initials?: string; src?: string; size?: ComponentSize | number };
 

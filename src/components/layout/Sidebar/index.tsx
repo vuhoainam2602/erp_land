@@ -4,7 +4,7 @@ import { NavLink } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Icon from '../../common/Icon';
 import { navigationGroups, pagePaths, type PageId } from '../../../config/navigation';
-import styles from './Sidebar.module.css';
+import styles from './index.module.css';
 
 type SidebarProps = { activePage?: PageId; onNavigate: () => void; open?: boolean };
 

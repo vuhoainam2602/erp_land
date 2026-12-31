@@ -1,7 +1,7 @@
 import { XStack } from "tamagui";
 import Badge from "../../common/Badge";
 import Breadcrumb from "../Breadcrumb";
-import styles from "./Header.module.css";
+import styles from "./index.module.css";
 
 type HeaderProps = { currentPage: string };
 

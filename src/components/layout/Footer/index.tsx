@@ -4,7 +4,7 @@ import Button from "../../common/Button";
 import Modal from "../../common/Modal";
 import UpdatePanel from "../../../UpdatePanel";
 import { useAppUpdates } from "../../../features/updates/UpdateProvider";
-import styles from "./Footer.module.css";
+import styles from "./index.module.css";
 
 export default function Footer() {
     const [detailsOpen, setDetailsOpen] = useState(false);

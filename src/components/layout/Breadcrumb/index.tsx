@@ -1,5 +1,5 @@
 import { XStack } from "tamagui";
-import styles from "./Breadcrumb.module.css";
+import styles from "./index.module.css";
 
 export default function Breadcrumb({ current }: { current: string }) {
     return (

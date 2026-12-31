@@ -2,7 +2,7 @@ import { isTauri } from '@tauri-apps/api/core';
 import { Text, Tooltip, XStack } from 'tamagui';
 import Button from '../../common/Button';
 import Icon from '../../common/Icon';
-import styles from './Titlebar.module.css';
+import styles from './index.module.css';
 import Brand from '../Brand';
 import UserMenu from '../UserMenu';
 

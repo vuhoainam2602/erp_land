@@ -1,6 +1,6 @@
 import { Card, type CardProps } from "tamagui";
 import type { ComponentSize } from "../../../types/ui.types";
-import styles from "./Panel.module.css";
+import styles from "./index.module.css";
 
 export type PanelProps = Omit<CardProps, "size"> & { size?: ComponentSize };
 

@@ -3,7 +3,7 @@ import { Popover, Text, XStack, YStack } from "tamagui";
 import Avatar from "../../common/Avatar";
 import Button from "../../common/Button";
 import Icon from "../../common/Icon";
-import styles from "./UserMenu.module.css";
+import styles from "./index.module.css";
 
 const actions = [
     { label: "Thông tin người dùng", icon: "user" },

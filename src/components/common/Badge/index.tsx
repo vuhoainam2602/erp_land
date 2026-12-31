@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Text } from "tamagui";
 import type { ComponentSize } from "../../../types/ui.types";
-import styles from "./Badge.module.css";
+import styles from "./index.module.css";
 
 export default function Badge({ children, size = "medium" }: { children: ReactNode; size?: ComponentSize }) {
     return (
